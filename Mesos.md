@@ -1,4 +1,7 @@
 ## 정의
+
+a platform for sharing your computer cluster between many disparate applications
+
 - 범용 PaaS 플랫폼
 - 데이터센터 내의 자원 공유/격리를 관리
 - 분산 환경에서 작업 실행 최적화
