@@ -1,7 +1,10 @@
 ## 정의
 
-a platform for sharing your computer cluster between many disparate applications
-
+- a platform for sharing your computer cluster between many disparate applications.  
+- Mesos is a system that allows you to harness all of the different machines in your computer cluster or data center and treat them as a single logical entity
+- Mesos is an orchestration platform for managing CPU, memory, and other resources across a cluster
+- it allows you to treat your cluster as a single, large group of resources
+- 
 - 범용 PaaS 플랫폼
 - 데이터센터 내의 자원 공유/격리를 관리
 - 분산 환경에서 작업 실행 최적화
@@ -13,19 +16,55 @@ a platform for sharing your computer cluster between many disparate applications
 ## 구조
 
 ###### Master 데몬
-애플리케이션 간의 디테일한 리소스(CPU, 메모리 등)의 공유를 가능하게 한다.
-주어진 정책에 따라 각 프레임워크에 대해 얼마나 많은 자원을 할당할지 여부를 결정한다.
-- Fair Sharing
-- Strict Sharing
+- 애플리케이션 간의 디테일한 리소스(CPU, 메모리 등)의 공유를 가능하게 한다.
+- 주어진 정책에 따라 각 프레임워크에 대해 얼마나 많은 자원을 할당할지 여부를 결정한다.
+ - Fair Sharing
+ - Strict Sharing
+- They are the central source of truth for running tasks.
+- They fairly share the cluster between all the connected frameworks.
+- They host the primary UI for the cluster.
+- They ensure high availability and efficient allocation of resources. Considered together, they are a single point of failure, but Mesos automatically handles and recovers from individual master failures.
+- Masters are the central source of truth for all running tasks. 
+ - all task metadata is kept in memory
+ - nodes that run the master should have plenty of memory
+- Masters fairly share the cluster between connected frameworks
+- Masters host the primary UI
+- Masters ensure high availability
 
 ###### Slave 데몬
 
 
 ###### Frameworks
+Mesos 위에서 돌아가는 Application을 Framework라고 부른다. Framework는 두 부분으로 구성된다. Controller 역할을 하는 Scheduler와 Worker 역할인 Executors다.
+
+Mesos Cluster에서 Fraemwork를 실행시키기 위해 Scheduler를 실행시켜야 한다. Scheduler는 단순히 Mesos protocol을 통해 대화하는 프로세스다. Scheduler가 실행된 후 Mesos 클러스터에 접속해 리소스를 사용한다.
+
 - Scheduler
  - Master에 필요한 리소스 요청을 등록한다.
  - Master가 각 프레임워크에 대해 얼마나 많은 자원을 할당할지 결정할 때, 각 프레임워크의 Scheduler는 제안된 리소스안에 어느 것을 사용할지를 결정한다.
  - 프레임워크가 제공된 자원을 수령한 경우 Mesos에 대해 어떤 작업을 수행할 것인지 실행 정보를 전달한다.
  - Mesos는 프레임워크에서 받은 실행 정보를 바탕으로 Slave 노드에 Task들을 구동시킨다.
 - Executor
+ - Scheduler의 Worker
  - Slave 노드 상에서 런칭해 프레임워크의 Task들을 수행한다.
+
+## Resources
+- cpus
+ - how many CPU cores are available
+- mem
+ - how many megabytes of memory are available
+- disk
+- port
+
+## Executor / Task
+- An executor is a process container that runs tasks.
+- A task is the unit of work in Mesos.
+- If your task simply launches a command-line application (and optionally downloads it from a location in storage) or a Docker image, you can specify a CommandInfo when launching a task
+
+
+
+
+## HA
+Masters ensure high availability. Only one master is elected leader at a time. The leader is thus able to efficiently compute and make decisions about resource allocations. 
+losing a majority of the masters does force the Mesos cluster to operate in a "safe mode". when a majority of the masters are down, frameworks will not be able to allocate new resources or launch new tasks; however, running tasks will continue as normal. This means that even during a master outage, as long as the frameworks in use can continue to function without launching new tasks, the cluster as a whole can offer uninterrupted service even as individual components fail.
+
