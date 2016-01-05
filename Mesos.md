@@ -1,10 +1,13 @@
 ## 정의
+분산 환경하의 클러스터 매니저. 클러스터간의 자원 할당 및 스케줄링을 담당한다.
 
+- Cloud infrastructure 및 Computing Engine 들의 자원을 통합적으로 관리할 수 있는 자원 관리 프로젝트. 
+- 분산 시스템 커널. 리눅스 커널과 동일하며 추상화 레벨만 다름
+- 모든 머신에서 동작하며 실행 애플리케이션에 대해 리소스 관리와 스케쥴링 API 제공
 - a platform for sharing your computer cluster between many disparate applications.  
 - Mesos is a system that allows you to harness all of the different machines in your computer cluster or data center and treat them as a single logical entity
 - Mesos is an orchestration platform for managing CPU, memory, and other resources across a cluster
 - it allows you to treat your cluster as a single, large group of resources
-- 
 - 범용 PaaS 플랫폼
 - 데이터센터 내의 자원 공유/격리를 관리
 - 분산 환경에서 작업 실행 최적화
@@ -30,6 +33,14 @@
 - Masters fairly share the cluster between connected frameworks
 - Masters host the primary UI
 - Masters ensure high availability
+
+## 동작원리
+- 슬레이브에 여유 리소스가 생기면 마스터에 여유 리소스 통보
+- 할당 정책에 따라, 마스터는 얼마나 많은 리소스가 각 프레임워크에 할당되었는지 결정
+- 그 다음, 마스터가 제안을 보내고, 스케줄러는 어느 제안 리소스가 받아들여졌는지 선택
+- 프레임워크가 제안 리소스를 받아들이면, 실행할 작업 내용을 Mesos에 보냄
+- 적합한 리소스를 실행기에 할당한 슬레이브에게 마스터는 차례대로 작업을 보냄
+- 최종적으로 프레임워크가 작업 실행
 
 ###### Slave 데몬
 
